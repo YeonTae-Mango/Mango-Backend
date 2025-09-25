@@ -1,8 +1,5 @@
 package com.mango.backend.domain.mango.service;
 
-import com.mango.backend.domain.chat.dto.response.ChatRoomResponse;
-import com.mango.backend.domain.chat.service.ChatMessageService;
-import com.mango.backend.domain.chat.service.ChatRoomService;
 import com.mango.backend.domain.consumptionpattern.entity.TypeItem;
 import com.mango.backend.domain.consumptionpattern.repository.ConsumptionPatternRepository;
 import com.mango.backend.domain.event.NotificationEvent;
@@ -38,8 +35,6 @@ public class MangoService {
   private final MatchRepository matchRepository;
   private final ConsumptionPatternRepository consumptionPatternRepository;
   private final ApplicationEventPublisher publisher;
-  private final ChatMessageService chatMessageService;
-  private final ChatRoomService chatRoomService;
 
   public ServiceResult<List<MangoUserResponse>> getUsersILiked(Long userId, int page) {
     Pageable pageable = PageRequest.of(page, 10); // 10명씩
@@ -123,9 +118,6 @@ public class MangoService {
               .userId2(toUser)
               .build();
       matchRepository.save(match);
-
-      ChatRoomResponse getChatRoom = chatRoomService.createOrGetChatRoom(fromUserId, toUserId);
-      chatMessageService.saveTextMessage(getChatRoom.getId(), fromUserId, "안녕하세요.\uD83D\uDC4B ");
 
       // 매칭 알림 1회만 발송
       String fromMsg = toUser.getNickname() + "님과 매치되었습니다";
