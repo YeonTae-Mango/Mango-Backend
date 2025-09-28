@@ -410,7 +410,7 @@ MobaXterm을 통해 제공받은 주소로 세션 접속합니다.
 
 pem키를 통해 인증해야합니다.
 
-![image.png](/md_images/image.png)
+![image.png](./md_images/image.png)
 
 ### 방화벽
 
@@ -422,7 +422,7 @@ pem키를 통해 인증해야합니다.
 $ sudo ufw status numbered
 ```
 
-![image.png](/md_images/image%201.png)
+![image.png](./md_images/image%201.png)
 
 ### EC2 기본 설정
 
@@ -434,7 +434,7 @@ $ sudo timedatectl set-timezone Asia/Seoul # 서울로 설정
 $ timedatectl # 확인
 ```
 
-![image.png](/md_images/image%202.png)
+![image.png](./md_images/image%202.png)
 
 - root 계정 비밀번호 설정 (어디다 저장해놓기!)
 
@@ -452,9 +452,9 @@ ps aux | grep gerrit
 
 gerrit 사용을 중지하고 삭제합니다. 마지막 명령어로 실행중인지 확인합니다.
 
-![image.png](/md_images/image%203.png)
+![image.png](./md_images/image%203.png)
 
-![image.png](/md_images/image%204.png)
+![image.png](./md_images/image%204.png)
 
 ### 도커설치
 
@@ -465,9 +465,9 @@ $ sudo apt install -y ca-certificates curl gnupg lsb-release
 
 ec2 인스턴스가 설치할 수 있는 소프트웨어 업데이트 + Docker를 안전하게 설치하기 위한 기본도구 설치
 
-![image.png](/md_images/image%205.png)
+![image.png](./md_images/image%205.png)
 
-![image.png](/md_images/image%206.png)
+![image.png](./md_images/image%206.png)
 
 ```bash
 $ sudo install -m 0755 -d /etc/apt/keyrings
@@ -476,7 +476,7 @@ $ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -
 
 docker의 공식 gpg(보안) 키를 다운로드하여 시스템이 신뢰하는 키 목록에 추가
 
-![image.png](/md_images/image%207.png)
+![image.png](./md_images/image%207.png)
 
 ```bash
 $ echo \
@@ -487,7 +487,7 @@ $ echo \
 
 apt 가 Docker 패키지를 다운로드할 공식 Docker 서버 주소를 시스템에 등록
 
-![image.png](/md_images/image%208.png)
+![image.png](./md_images/image%208.png)
 
 ```bash
 $ sudo apt update
@@ -496,11 +496,11 @@ $ sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin
 
 위에서 등록한 서버 주소로부터 설치가능한 패키지를 가져옴
 
-![image.png](/md_images/image%209.png)
+![image.png](./md_images/image%209.png)
 
 위에서 등록한 서버 주소로부터 설치가능한 패키지를 가져옴
 
-![image.png](/md_images/image%2010.png)
+![image.png](./md_images/image%2010.png)
 
 ```bash
 $ sudo usermod -aG docker $USER
@@ -508,7 +508,7 @@ $ sudo usermod -aG docker $USER
 
 현재 사용자에게 Docker 명령어 권한을 부여.
 
-![image.png](/md_images/image%2011.png)
+![image.png](./md_images/image%2011.png)
 
 ```bash
 $ newgrp docker
@@ -516,7 +516,7 @@ $ newgrp docker
 
 루트 권한 없이 Docker 실행(재 로그인 후 실행하기)
 
-![image.png](/md_images/image%2012.png)
+![image.png](./md_images/image%2012.png)
 
 ### 젠킨스
 
@@ -843,7 +843,7 @@ sudo systemctl enable nginx
 sudo systemctl status nginx
 ```
 
-![image.png](/md_images/image%2013.png)
+![image.png](./md_images/image%2013.png)
 
 nginx 플러그인 설치 + SSL 인증서 발급 (nginx 실행 상태에서)
 
@@ -852,9 +852,9 @@ sudo apt install python3-certbot-nginx
 sudo certbot --nginx -d [도메인주소]
 ```
 
-![image.png](/md_images/image%2014.png)
+![image.png](./md_images/image%2014.png)
 
-![image.png](/md_images/image%2015.png)
+![image.png](./md_images/image%2015.png)
 
 - Location 리버스 프록시 설정
 
@@ -1423,7 +1423,7 @@ pipeline {
 
 ### Credential 관리
 
-![image.png](/md_images/image%2016.png)
+![image.png](./md_images/image%2016.png)
 
 - gitlab_token_username_with_password : 깃랩 권한을 위한 credential
 - dockerhub-jenkins : 도커허브에 이미지를 저장하고 가져오기 위한 credential
@@ -1431,11 +1431,11 @@ pipeline {
 
 ### 젠킨스 파이프라인 생성
 
-![image.png](/md_images/image%2017.png)
+![image.png](./md_images/image%2017.png)
 
 ### 깃랩 웹훅 생성
 
-![image.png](/md_images/image%2018.png)
+![image.png](./md_images/image%2018.png)
 
 ## 📂 배포를 위한 파일 생성
 
